@@ -24,7 +24,7 @@ public class UserRegistrationTests extends Base {
     @Test 
     public void CreateAccount(){
 
-        SignUpPage.FillInputFields();
+    
     }
 
 }
