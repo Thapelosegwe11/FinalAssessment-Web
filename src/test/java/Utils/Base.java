@@ -2,6 +2,8 @@ package Utils;
 
 import Pages.HomePage;
 import Pages.LoginFormPage;
+import Pages.SignUpPage;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.PageFactory;
 import org.testng.annotations.AfterClass;
@@ -18,5 +20,6 @@ public class Base {
 
     public  HomePage homePage = PageFactory.initElements(driver, HomePage.class);
     public  LoginFormPage loginFormPage = PageFactory.initElements(driver, LoginFormPage.class);
+    public SignUpPage signUpPage = PageFactory.initElements(driver, SignUpPage.class);
 
 }
