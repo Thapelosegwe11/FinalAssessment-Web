@@ -1,12 +1,23 @@
 package TestCases;
 
 import Utils.Base;
+import Utils.DBConnection;
 import com.github.javafaker.Faker;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import Pages.SignUpPage;
 
+import java.sql.SQLException;
+
 public class UserRegistrationTests extends Base {
+
+
+    @BeforeClass
+    public void setUp() throws SQLException {
+        DBConnection.insertUserDetails(firstname,lastname,email,password);
+        DBConnection.getUserDetails(email);
+    }
 
     Faker faker = new Faker();
 
@@ -22,7 +33,7 @@ public class UserRegistrationTests extends Base {
         homePage.verifyLandingPage();
         homePage.clickMainLoginButton();
         loginFormPage.clickSignUp();
-        signUpPage.FillInputFields(firstname,lastname,password,email);
+        signUpPage.FillInputFields(DBConnection.firstnameFromDB,DBConnection.lastnameFromDB,DBConnection.passwordFromDB,DBConnection.emailFromDB);
         signUpPage.SelectGroup();
         signUpPage.clickCreateAccount();
     }
