@@ -25,8 +25,8 @@ public class DashboardPage {
 
     //3.Page Elements.
 
-    By MenuButton = By.xpath("//span[text(),'Menu']");
-    By AdminPanelButton = By.xpath("//div[contains(class, 'nav-dropdown')]//span[text(),'Admin Panel']");
+    By MenuButton = By.xpath("//span[text()='Menu']");
+    By AdminPanelButton = By.xpath("//span[text()='Admin Panel']");
 
 
     //4.Descriptive methods.

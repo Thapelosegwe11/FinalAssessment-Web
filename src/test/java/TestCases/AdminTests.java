@@ -15,6 +15,7 @@ public class AdminTests extends Base {
         homePage.verifyLandingPage();
         homePage.clickMainLoginButton();
         loginFormPage.login(adminEmail, adminPassword);
+        dashboardPage.NavigateToAdminPanel();
 
     }
 }
