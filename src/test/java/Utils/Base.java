@@ -1,5 +1,6 @@
 package Utils;
 
+import Pages.DashboardPage;
 import Pages.HomePage;
 import Pages.LoginFormPage;
 import Pages.SignUpPage;
@@ -18,8 +19,9 @@ public class Base {
     final WebDriver driver = factory.launchBrowser("chrome","https://ndosisimplifiedautomation.vercel.app/");
 
 
-    public  HomePage homePage = PageFactory.initElements(driver, HomePage.class);
-    public  LoginFormPage loginFormPage = PageFactory.initElements(driver, LoginFormPage.class);
-    public  SignUpPage signUpPage = PageFactory.initElements(driver, SignUpPage.class);
+    public HomePage homePage = PageFactory.initElements(driver, HomePage.class);
+    public LoginFormPage loginFormPage = PageFactory.initElements(driver, LoginFormPage.class);
+    public SignUpPage signUpPage = PageFactory.initElements(driver, SignUpPage.class);
+    public DashboardPage dashboardPage = PageFactory.initElements(driver, DashboardPage.class);
 
 }
