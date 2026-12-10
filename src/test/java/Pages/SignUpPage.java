@@ -15,7 +15,7 @@ public class SignUpPage {
         WebDriver driver;
         WebDriverWait wait;
 
-    //2.Constructor Mtheod.
+    //2.Constructor Method.
 
         public SignUpPage(WebDriver driver){
             this.driver = driver;
@@ -28,7 +28,7 @@ public class SignUpPage {
         By registerLastName = By.id("register-lastName");
         By registerEmail = By.id("register-email");
         By registerPassword = By.id("register-password");
-        By confirmPassword = By.id("register-password");
+        By confirmPassword = By.id("register-confirmPassword");
         By registerGroup = By.id("register-group");
         By registerSubmit = By.id("register-submit");
 
@@ -37,7 +37,6 @@ public class SignUpPage {
 
     public void FillInputFields(String firstname,String lastname,String password,String email){
 
-        System.out.println("URL: " + driver.getCurrentUrl());
         wait.until(ExpectedConditions.visibilityOfElementLocated(registerFirstname)).sendKeys(firstname);
         driver.findElement(registerLastName).sendKeys(lastname);
         driver.findElement(registerEmail).sendKeys(email);
@@ -48,7 +47,7 @@ public class SignUpPage {
     public void SelectGroup(){
 
         Select select = new Select(driver.findElement(registerGroup));
-        select.selectByVisibleText("Do Not Use '2026'");
+        select.selectByVisibleText("Do Not Use (2026)");
         
     }
 

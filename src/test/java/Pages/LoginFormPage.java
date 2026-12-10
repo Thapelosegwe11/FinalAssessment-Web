@@ -22,7 +22,10 @@ public class LoginFormPage {
 
     //3.Page elements;
 
+    By emailInput = By.id("login-email");
+    By passwordInput = By.id("login-password");
     By SignUpButton = By.id("signup-toggle");
+    By loginButton = By.id("login-submit");
 
 
 
@@ -30,5 +33,12 @@ public class LoginFormPage {
 
     public void clickSignUp(){
         wait.until(ExpectedConditions.elementToBeClickable(SignUpButton)).click();
+    }
+
+    public void login(String email, String password){
+
+        wait.until(ExpectedConditions.elementToBeClickable(emailInput)).sendKeys(email);
+        wait.until(ExpectedConditions.visibilityOfElementLocated(passwordInput)).sendKeys(password);
+        wait.until(ExpectedConditions.elementToBeClickable(loginButton)).click();
     }
 }

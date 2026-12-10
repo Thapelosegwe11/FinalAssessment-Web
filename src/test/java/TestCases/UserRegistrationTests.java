@@ -13,7 +13,8 @@ public class UserRegistrationTests extends Base {
     public void CreateAccount(){
         homePage.verifyLandingPage();
         homePage.clickMainLoginButton();
-        signUpPage.FillInputFields("Thapelo","Segwe","password","T@example.com)");
+        loginFormPage.clickSignUp();
+        signUpPage.FillInputFields("Thapelo","Segwe","p@ssword","Thapelo.test@gmail.com");
         signUpPage.SelectGroup();
         signUpPage.clickCreateAccount();
     }
