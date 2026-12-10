@@ -10,21 +10,12 @@ public class UserRegistrationTests extends Base {
 
 
     @Test
-    public void NavigateToUserRegistration(){
+    public void CreateAccount(){
         homePage.verifyLandingPage();
         homePage.clickMainLoginButton();
-        //loginFormPage.clickSignUp();
-    }
-
-    @Test
-    public void clickSignUpButtonTest(){
-        loginFormPage.clickSignUp();
-    }
-
-    @Test 
-    public void CreateAccount(){
-
-    
+        signUpPage.FillInputFields("Thapelo","Segwe","password","T@example.com)");
+        signUpPage.SelectGroup();
+        signUpPage.clickCreateAccount();
     }
 
 }

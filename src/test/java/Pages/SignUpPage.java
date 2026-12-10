@@ -4,12 +4,13 @@ import java.time.Duration;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class SignUpPage {
 
-    //1.CALL gloabals.
+    //1.CALL globals.
     
         WebDriver driver;
         WebDriverWait wait;
@@ -34,9 +35,10 @@ public class SignUpPage {
 
     //4.Descriptive Methods/User Actions.
 
-    public void FillInputFields(firstname,lastname,password,email){
+    public void FillInputFields(String firstname,String lastname,String password,String email){
 
-        driver.findElement(registerFirstname).sendKeys(firstname);
+        System.out.println("URL: " + driver.getCurrentUrl());
+        wait.until(ExpectedConditions.visibilityOfElementLocated(registerFirstname)).sendKeys(firstname);
         driver.findElement(registerLastName).sendKeys(lastname);
         driver.findElement(registerEmail).sendKeys(email);
         driver.findElement(registerPassword).sendKeys(password);

@@ -20,6 +20,6 @@ public class Base {
 
     public  HomePage homePage = PageFactory.initElements(driver, HomePage.class);
     public  LoginFormPage loginFormPage = PageFactory.initElements(driver, LoginFormPage.class);
-    public SignUpPage signUpPage = PageFactory.initElements(driver, SignUpPage.class);
+    public  SignUpPage signUpPage = PageFactory.initElements(driver, SignUpPage.class);
 
 }
