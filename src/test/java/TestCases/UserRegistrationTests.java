@@ -1,11 +1,19 @@
 package TestCases;
 
 import Utils.Base;
+import com.github.javafaker.Faker;
 import org.testng.annotations.Test;
 
 import Pages.SignUpPage;
 
 public class UserRegistrationTests extends Base {
+
+    Faker faker = new Faker();
+
+    String firstname = faker.name().firstName();
+    String lastname = faker.name().lastName();
+    String email = "TheGoat" + faker.internet().emailAddress();
+    String password = "Test@" + faker.internet().password();
 
 
 
@@ -14,7 +22,7 @@ public class UserRegistrationTests extends Base {
         homePage.verifyLandingPage();
         homePage.clickMainLoginButton();
         loginFormPage.clickSignUp();
-        signUpPage.FillInputFields("Thapelo","Segwe","p@ssword","Thapelo.test@gmail.com");
+        signUpPage.FillInputFields(firstname,lastname,password,email);
         signUpPage.SelectGroup();
         signUpPage.clickCreateAccount();
     }

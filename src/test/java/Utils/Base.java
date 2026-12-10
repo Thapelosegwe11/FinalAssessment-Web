@@ -1,9 +1,6 @@
 package Utils;
 
-import Pages.DashboardPage;
-import Pages.HomePage;
-import Pages.LoginFormPage;
-import Pages.SignUpPage;
+import Pages.*;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.PageFactory;
@@ -23,5 +20,6 @@ public class Base {
     public LoginFormPage loginFormPage = PageFactory.initElements(driver, LoginFormPage.class);
     public SignUpPage signUpPage = PageFactory.initElements(driver, SignUpPage.class);
     public DashboardPage dashboardPage = PageFactory.initElements(driver, DashboardPage.class);
+    public AdminPanelPage adminPanelPage = PageFactory.initElements(driver, AdminPanelPage.class);
 
 }

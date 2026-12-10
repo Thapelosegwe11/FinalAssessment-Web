@@ -9,14 +9,19 @@ public class AdminTests extends Base {
     public static String adminPassword = "rA!ny@$14";
 
 
-    @Test
+    @Test(priority = 1)
     public void adminLogin(){
 
         homePage.verifyLandingPage();
         homePage.clickMainLoginButton();
         loginFormPage.login(adminEmail, adminPassword);
-        dashboardPage.NavigateToAdminPanel();
 
+    }
+
+    @Test(priority = 2)
+    public void NavigateToUserApprovals(){
+        dashboardPage.NavigateToAdminPanel();
+        adminPanelPage.clickApprovals();
     }
 }
 
