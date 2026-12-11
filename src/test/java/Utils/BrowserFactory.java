@@ -23,7 +23,7 @@ public class BrowserFactory {
             ChromeOptions options = new ChromeOptions();
             options.addArguments("--incognito");
             //Headless for pipeline run, Turn OFF for local testing purposes.
-            //options.addArguments("--headless=new");
+            options.addArguments("--headless=new");
             driver = new ChromeDriver(options);
             
         }else if(browserChoice.equalsIgnoreCase("Firefox")){

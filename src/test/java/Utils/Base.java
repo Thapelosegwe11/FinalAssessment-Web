@@ -7,21 +7,37 @@ import org.openqa.selenium.support.PageFactory;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 
-import static Utils.BrowserFactory.driver;
-
 public class Base {
 
     static final BrowserFactory factory = new BrowserFactory();
 
-    final WebDriver driver = factory.launchBrowser("chrome","https://ndosisimplifiedautomation.vercel.app/");
+    public WebDriver driver;
 
+    public HomePage homePage;
+    public LoginFormPage loginFormPage;
+    public SignUpPage signUpPage;
+    public DashboardPage dashboardPage;
+    public AdminPanelPage adminPanelPage;
+    public UserApprovalsPage userApprovalsPage;
+    public UserManagementPage userManagementPage;
 
-    public HomePage homePage = PageFactory.initElements(driver, HomePage.class);
-    public LoginFormPage loginFormPage = PageFactory.initElements(driver, LoginFormPage.class);
-    public SignUpPage signUpPage = PageFactory.initElements(driver, SignUpPage.class);
-    public DashboardPage dashboardPage = PageFactory.initElements(driver, DashboardPage.class);
-    public AdminPanelPage adminPanelPage = PageFactory.initElements(driver, AdminPanelPage.class);
-    public UserApprovalsPage userApprovalsPage = PageFactory.initElements(driver, UserApprovalsPage.class);
-    public UserManagementPage userManagementPage = PageFactory.initElements(driver, UserManagementPage.class);
+    @BeforeClass
+    public void startBrowser(){
+        driver = factory.launchBrowser("chrome","https://ndosisimplifiedautomation.vercel.app/");
 
+        homePage = PageFactory.initElements(driver, HomePage.class);
+        loginFormPage = PageFactory.initElements(driver, LoginFormPage.class);
+        signUpPage = PageFactory.initElements(driver, SignUpPage.class);
+        dashboardPage = PageFactory.initElements(driver, DashboardPage.class);
+        adminPanelPage = PageFactory.initElements(driver, AdminPanelPage.class);
+        userApprovalsPage = PageFactory.initElements(driver, UserApprovalsPage.class);
+        userManagementPage = PageFactory.initElements(driver, UserManagementPage.class);
+    }
+
+    @AfterClass(alwaysRun = true)
+    public void tearDown(){
+        if (driver != null) {
+            driver.quit();
+        }
+    }
 }
