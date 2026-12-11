@@ -1,5 +1,6 @@
 package TestCases;
 
+import Pages.AdminPanelPage;
 import Pages.UserManagementPage;
 import Utils.Base;
 import Utils.DBConnection;
@@ -40,7 +41,8 @@ public class AdminTests extends Base {
 
     @Test(priority = 4)
     public void NavigateToUsers(){
-        userApprovalsPage.selectUser();
+        //userApprovalsPage.selectUser();
+        adminPanelPage.clickUsers();
     }
 
     @Test(priority = 5)

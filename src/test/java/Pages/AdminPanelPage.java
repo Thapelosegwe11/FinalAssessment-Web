@@ -23,6 +23,7 @@ public class AdminPanelPage {
         //3.Page elements.
         By ApprovalsButton = By.xpath("//button[contains(.,'Approvals')]");
         By UsersButton = By.xpath("//button[contains(.,'Users')]");
+        By AdminPanelHeading = By.xpath("//h2[contains(.,'Admin Panel')]");
 
         //4.Descriptive methods/user actions.
 
@@ -34,5 +35,12 @@ public class AdminPanelPage {
         public void clickUsers(){
             wait.until(ExpectedConditions.elementToBeClickable(UsersButton)).click();
         }
+
+        public boolean isAdminPanelHeadingDisplayed(){
+
+            return wait.until(ExpectedConditions.visibilityOfElementLocated(AdminPanelHeading)).isDisplayed();
+        }
+
+
     }
 
