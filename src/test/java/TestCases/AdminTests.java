@@ -9,10 +9,6 @@ import java.sql.SQLException;
 
 public class AdminTests extends Base {
 
-//    public static String adminEmail = "segwe.bz@gmail.com";
-//    public static String adminPassword = "rA!ny@$14";
-
-
 
     @BeforeClass
     public void setUp()throws SQLException {
@@ -37,6 +33,8 @@ public class AdminTests extends Base {
     @Test(priority = 3)
     public void ApproveUser(){
         userApprovalsPage.searchUser(DBConnection.emailFromDB);
+        userApprovalsPage.selectUser();
+        userApprovalsPage.clickApprove();
     }
 }
 

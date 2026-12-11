@@ -26,6 +26,8 @@ public class UserApprovalsPage {
     //3.Page Elements.
 
     By SearchBox = By.xpath("//input[@placeholder='Search by name or email...']");
+    By ApproveButton = By.xpath("//tbody//button[contains(.,'Approve')]");
+    By UserCheckbox = By.xpath("//tbody//input[@type='checkbox']");
 
 
     //4.Descriptive methods/user Actions.
@@ -35,6 +37,14 @@ public class UserApprovalsPage {
         WebElement search = wait.until(ExpectedConditions.visibilityOfElementLocated(SearchBox));
         search.clear();
         search.sendKeys(email);
+    }
+
+    public void selectUser(){
+        wait.until(ExpectedConditions.elementToBeClickable(UserCheckbox)).click();
+    }
+
+    public void clickApprove(){
+        wait.until(ExpectedConditions.elementToBeClickable(ApproveButton)).click();
     }
 
 }
