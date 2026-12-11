@@ -64,7 +64,7 @@ public class DBConnection {
                 while (resultSet.next()) {
                     adminEmailFromDB = resultSet.getString("email");
                     adminPasswordFromDB = resultSet.getString("password");
-                    System.out.println("Admin email from DB: " + adminEmailFromDB);
+                    //System.out.println("Admin email from DB: " + adminEmailFromDB);
                 }
             }
         } catch (SQLException e) {

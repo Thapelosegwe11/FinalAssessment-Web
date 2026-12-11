@@ -26,7 +26,7 @@ public class UserManagementPage {
     //3.Page Elements.
 
     By SearchUsersBox = By.xpath("//input[contains(@placeholder,'Search users')]");
-    By RoleDropdown = By.xpath("//tbody//select[option[value='admin']]");
+    By RoleDropdown = By.xpath("//tbody//select[option[@value='admin']]");
 
     //4.Descriptive methods/user actions.
 
