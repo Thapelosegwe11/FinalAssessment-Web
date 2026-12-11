@@ -22,11 +22,17 @@ public class AdminPanelPage {
 
         //3.Page elements.
         By ApprovalsButton = By.xpath("//button[contains(.,'Approvals')]");
+        By UsersButton = By.xpath("//button[contains(.,'Users')]");
 
         //4.Descriptive methods/user actions.
 
         public void clickApprovals(){
+
             wait.until(ExpectedConditions.elementToBeClickable(ApprovalsButton)).click();
+        }
+
+        public void clickUsers(){
+            wait.until(ExpectedConditions.elementToBeClickable(UsersButton)).click();
         }
     }
 
