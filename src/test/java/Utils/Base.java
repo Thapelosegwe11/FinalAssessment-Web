@@ -21,5 +21,6 @@ public class Base {
     public SignUpPage signUpPage = PageFactory.initElements(driver, SignUpPage.class);
     public DashboardPage dashboardPage = PageFactory.initElements(driver, DashboardPage.class);
     public AdminPanelPage adminPanelPage = PageFactory.initElements(driver, AdminPanelPage.class);
+    public UserApprovalsPage userApprovalsPage = PageFactory.initElements(driver, UserApprovalsPage.class);
 
 }

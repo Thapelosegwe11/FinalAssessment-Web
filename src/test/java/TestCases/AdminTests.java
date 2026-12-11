@@ -33,5 +33,10 @@ public class AdminTests extends Base {
         dashboardPage.NavigateToAdminPanel();
         adminPanelPage.clickApprovals();
     }
+
+    @Test(priority = 3)
+    public void ApproveUser(){
+        userApprovalsPage.searchUser(DBConnection.emailFromDB);
+    }
 }
 
