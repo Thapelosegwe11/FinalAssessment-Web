@@ -1,5 +1,6 @@
 package TestCases;
 
+import Pages.UserManagementPage;
 import Utils.Base;
 import Utils.DBConnection;
 import org.testng.annotations.BeforeClass;
@@ -36,5 +37,18 @@ public class AdminTests extends Base {
         userApprovalsPage.selectUser();
         userApprovalsPage.clickApprove();
     }
+
+    @Test(priority = 4)
+    public void NavigateToUsers(){
+        userApprovalsPage.selectUser();
+    }
+
+    @Test(priority = 5)
+    public void MakeUserAdmin(){
+        userManagementPage.searchUser(DBConnection.emailFromDB);
+        userManagementPage.makeAdmin();
+        userManagementPage.acceptRoleChangePopup();
+    }
+
 }
 
